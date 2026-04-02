@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.coverage.IConfigTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-02T13:53:57" hostname="Prateeks-MacBook-Pro.local" time="0.029">
+  <properties/>
+  <testcase name="forUser returns EnterpriseConfig when isConsumer is false()" classname="com.example.coverage.IConfigTest" time="0.01"/>
+  <testcase name="forUser returns ConsumerConfig when isConsumer is true()" classname="com.example.coverage.IConfigTest" time="0.001"/>
+  <testcase name="ConsumerConfig strips query parameters from URL()" classname="com.example.coverage.IConfigTest" time="0.017"/>
+  <testcase name="EnterpriseConfig returns expected base URL()" classname="com.example.coverage.IConfigTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

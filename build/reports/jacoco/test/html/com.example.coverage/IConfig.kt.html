@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IConfig.kt</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">jacoco-jvmstatic-interface-bug</a> &gt; <a href="index.source.html" class="el_package">com.example.coverage</a> &gt; <span class="el_source">IConfig.kt</span></div><h1>IConfig.kt</h1><pre class="source lang-java linenums">package com.example.coverage
+
+/**
+ * Configuration interface with two implementations: enterprise and consumer.
+ *
+ * The companion object's [forUser] factory method is annotated with [@JvmStatic]
+ * so Java callers can invoke it without the `IConfig.Companion.` qualifier.
+ *
+ * ## JaCoCo Bug
+ *
+ * Despite tests fully exercising [forUser] (all assertions pass), JaCoCo 0.8.14
+ * reports the closing brace of [forUser] as a coverable-but-uncovered line with
+ * 1 missed instruction and 0% method coverage. See [README.md] for a full
+ * explanation and the `ISSUE.md` for the upstream JaCoCo bug report.
+ */
+interface IConfig {
+
+    /**
+     * Returns the base URL for API calls appropriate to this configuration.
+     */
+    fun getBaseUrl(): String
+
+    /**
+     * Processes a raw request URL before it is sent to the network.
+     *
+     * @param url the raw URL to process
+     * @return the processed URL
+     */
+    fun processUrl(url: String): String
+
+    companion object {
+
+        /**
+         * Returns the appropriate [IConfig] implementation for the given user type.
+         *
+         * Uses [ConfigProvider] to choose between [EnterpriseConfig] (enterprise/default)
+         * and [ConsumerConfig] (consumer/personal) based on [isConsumer].
+         *
+         * @param isConsumer `true` for a consumer (personal) user; `false` for enterprise.
+         */
+        @JvmStatic
+        fun forUser(isConsumer: Boolean): IConfig {
+<span class="fc" id="L43">            return ConfigProvider(</span>
+<span class="fc" id="L44">                enterpriseProvider = { EnterpriseConfig() },</span>
+<span class="fc" id="L45">                consumerProvider   = { ConsumerConfig() }</span>
+<span class="fc" id="L46">            ).provideFor(isConsumer)</span>
+<span class="nc" id="L47">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
